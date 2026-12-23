@@ -1,46 +1,128 @@
+// import { NavLink } from "react-router-dom";
+// import {
+//   LayoutDashboard,
+//   Users,
+//   ContactRound,
+//   Building2,
+//   CalendarDays,
+//   ChartNoAxesCombined,
+//   Settings,
+//   History,
+// } from "lucide-react";
+// const groups = [
+//   {
+//     label: "WORKSPACE",
+//     items: [
+//       ["/", "Dashboard", LayoutDashboard, true],
+//       ["/employees", "Employees", Users],
+//       ["/departments", "Departments", Building2],
+//       ["/attendance", "Attendance", CalendarDays],
+//     ],
+//   },
+//   {
+//     label: "INSIGHTS",
+//     items: [["/reports", "Reports & Analytics", ChartNoAxesCombined]],
+//   },
+//   {
+//     label: "ADMINISTRATION",
+//     items: [
+//       ["/settings", "Settings", Settings],
+//       ["/activity", "Activity Logs", History],
+//     ],
+//   },
+// ];
+// export default function Sidebar() {
+//   const navClass = ({ isActive }) =>
+//     `flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-semibold transition ${isActive ? "bg-blue-50 text-blue-700" : "text-slate-500 hover:bg-slate-50 hover:text-blue-700"}`;
+//   return (
+//     <aside className="fixed inset-y-0 left-0 z-40 flex w-[238px] flex-col border-r border-slate-200 bg-white px-4 py-6 max-[650px]:static max-[650px]:w-full max-[650px]:min-h-0 max-[650px]:px-3 max-[650px]:py-3">
+//       <div className="flex items-center gap-2.5 px-2 pb-8 max-[650px]:pb-3">
+//         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+//           <ContactRound size={21} />
+//         </span>
+//         <span>
+//           <b className="block text-lg font-extrabold text-slate-800">
+//             PeopleDesk
+//           </b>
+//           <small className="text-[9px] font-bold tracking-[1.15px] text-slate-400">
+//             PEOPLE MANAGEMENT
+//           </small>
+//         </span>
+//       </div>
+//       <nav className="space-y-5 overflow-y-auto">
+//         {groups.map((group) => (
+//           <div key={group.label}>
+//             <p className="mb-2 px-3 text-[10px] font-bold tracking-widest text-slate-400 max-[650px]:hidden">
+//               {group.label}
+//             </p>
+//             <div className="flex flex-col gap-1 max-[650px]:flex-row max-[650px]:flex-wrap">
+//               {group.items.map(([to, label, Icon, end]) => (
+//                 <NavLink key={to} end={end} to={to} className={navClass}>
+//                   <Icon size={17} />
+//                   <span>{label}</span>
+//                 </NavLink>
+//               ))}
+//             </div>
+//           </div>
+//         ))}
+//       </nav>
+//       <div className="mt-auto rounded-xl bg-blue-50 p-4 text-xs max-[650px]:hidden">
+//         <b className="text-slate-800">People operations</b>
+//         <p className="mt-1.5 leading-relaxed text-slate-500">
+//           Manage your team and keep employee information organised.
+//         </p>
+//       </div>
+//     </aside>
+//   );
+// }
+
+
 
 import { NavLink } from "react-router-dom";
+import { History } from "lucide-react";
 import {
   LayoutDashboard,
   Users,
-  ContactRound,
+  Building2,
+  CalendarDays,
+  ChartNoAxesCombined,
+  Settings,
+  Activity,
+  ContactRound
 } from "lucide-react";
 
+const navClass = ({ isActive }) =>
+  `flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold transition ${
+    isActive
+      ? "bg-blue-50 text-blue-700"
+      : "text-slate-500 hover:bg-slate-50 hover:text-slate-800"
+  }`;
+
 export default function Sidebar() {
-  const navClass = ({ isActive }) =>
-    `flex items-center gap-[11px] px-3 py-3 my-[3px] rounded-lg text-[13px] font-semibold transition-colors duration-200 ${
-      isActive
-        ? "bg-indigo-50 text-blue-700"
-        : "text-gray-500 hover:bg-indigo-50 hover:text-blue-700"
-    }`;
-
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 w-[238px] bg-white border-r border-gray-200 px-[18px] py-[25px] flex flex-col
-      max-[650px]:static max-[650px]:w-full max-[650px]:min-h-0 max-[650px]:px-[15px] max-[650px]:py-3">
+    <aside className="fixed left-0 top-0 z-30 flex h-screen w-[238px] flex-col border-r border-slate-200 bg-white px-4 py-6 max-[650px]:static max-[650px]:h-auto max-[650px]:w-full">
 
-      {/* Brand */}
-      <div className="flex items-center gap-2.5 px-[7px] pb-[34px] max-[650px]:pb-3">
-        <span className="w-[37px] h-[37px] rounded-[10px] bg-indigo-50 text-blue-700 flex items-center justify-center shrink-0">
-          <ContactRound size={21} />
+      {/* Logo */}
+      <div className="mb-8 flex items-center gap-3 px-2">
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+          <ContactRound size={22} />
         </span>
 
-        <span>
-          <b className="block text-lg font-extrabold text-slate-800">
+        <div>
+          <h2 className="text-lg font-extrabold text-slate-800">
             PeopleDesk
-          </b>
-
-          <small className="text-[9px] font-bold tracking-[1.15px] text-gray-400">
+          </h2>
+          <p className="text-[9px] font-bold tracking-widest text-slate-400">
             PEOPLE MANAGEMENT
-          </small>
-        </span>
+          </p>
+        </div>
       </div>
 
-      {/* Navigation */}
-      <div className="text-[10px] text-gray-400 tracking-widest px-2.5 pb-[9px] max-[650px]:hidden">
+      <p className="mb-3 px-3 text-[10px] font-bold tracking-widest text-slate-400">
         WORKSPACE
-      </div>
+      </p>
 
-      <nav className="flex flex-col max-[650px]:flex-row max-[650px]:gap-2">
+      <nav className="flex flex-col gap-1">
         <NavLink end to="/" className={navClass}>
           <LayoutDashboard size={18} />
           Dashboard
@@ -50,14 +132,45 @@ export default function Sidebar() {
           <Users size={18} />
           Employees
         </NavLink>
+
+        <NavLink to="/departments" className={navClass}>
+          <Building2 size={18} />
+          Departments
+        </NavLink>
+
+        <NavLink to="/attendance" className={navClass}>
+          <CalendarDays size={18} />
+          Attendance
+        </NavLink>
+
+        <NavLink to="/reports" className={navClass}>
+          <ChartNoAxesCombined size={18} />
+          Reports & Analytics
+        </NavLink>
       </nav>
 
-      {/* Sidebar Note */}
-      <div className="mt-auto bg-indigo-50 p-[15px] rounded-[10px] text-xs max-[650px]:hidden">
-        <b className="text-slate-800">Employee Directory</b>
+      <p className="mb-3 mt-8 px-3 text-[10px] font-bold tracking-widest text-slate-400">
+        ADMINISTRATION
+      </p>
 
-        <p className="text-[11px] leading-relaxed text-gray-500 mt-[7px]">
-          Keep your team information organised in one place.
+      <nav className="flex flex-col gap-1">
+        <NavLink to="/settings" className={navClass}>
+          <Settings size={18} />
+          Settings
+        </NavLink>
+
+        <NavLink to="/activities" className={navClass}>
+          <History size={18} />
+          Activity Logs
+        </NavLink>
+      </nav>
+
+      <div className="mt-auto rounded-xl bg-blue-50 p-4 max-[650px]:hidden">
+        <p className="text-sm font-bold text-slate-800">
+          PeopleDesk Workspace
+        </p>
+        <p className="mt-1 text-xs leading-relaxed text-slate-500">
+          Manage your employees and organisation in one place.
         </p>
       </div>
     </aside>

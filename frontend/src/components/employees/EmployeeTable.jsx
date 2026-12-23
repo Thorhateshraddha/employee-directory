@@ -1,6 +1,5 @@
- 
 import { Link } from "react-router-dom";
-import { Eye, Pencil } from "lucide-react";
+import { Eye, Pencil, UserRound } from "lucide-react";
 import { formatDate } from "../../utils/formatDate";
 import StatusBadge from "../common/StatusBadge";
 
@@ -9,81 +8,41 @@ export default function EmployeeTable({ employees, onToggleStatus }) {
     <div className="w-full overflow-x-auto">
       <table className="w-full border-collapse whitespace-nowrap">
         <thead>
-          <tr className="bg-gray-50">
-            {[
-              "EMPLOYEE",
-              "JOB TITLE",
-              "DEPARTMENT",
-              "JOINING DATE",
-              "STATUS",
-              "ACTIONS",
-            ].map((heading) => (
-              <th
-                key={heading}
-                className="text-left text-[9px] tracking-[0.7px] text-gray-400 font-bold px-[15px] py-3"
-              >
+          <tr className="bg-slate-50">
+            {["EMPLOYEE", "JOB TITLE", "DEPARTMENT", "JOINING DATE", "STATUS", "ACTIONS"].map((heading) => (
+              <th key={heading} className="px-4 py-3 text-left text-[10px] font-bold tracking-wider text-slate-400">
                 {heading}
               </th>
             ))}
           </tr>
         </thead>
-
         <tbody>
           {employees.map((employee) => (
-            <tr
-              key={employee._id}
-              className="border-t border-gray-100 hover:bg-gray-50/70 transition-colors"
-            >
-              <td className="px-[15px] py-3 min-w-[180px]">
-                <b className="block text-xs text-slate-800">
-                  {employee.name}
-                </b>
-                <small className="block text-[10px] text-gray-400 mt-1">
-                  {employee.email}
-                </small>
+            <tr key={employee._id} className="border-t border-slate-100 transition hover:bg-blue-50/30">
+              <td className="min-w-[220px] px-4 py-3.5">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-xs font-extrabold text-blue-700">
+                    {employee.name?.charAt(0)?.toUpperCase() || <UserRound size={16} />}
+                  </span>
+                  <span>
+                    <span className="block text-sm font-bold text-slate-800">{employee.name}</span>
+                    <span className="mt-0.5 block text-xs text-slate-400">{employee.email}</span>
+                  </span>
+                </div>
               </td>
-
-              <td className="px-[15px] py-3 text-[11px] text-gray-600">
-                {employee.jobTitle}
-              </td>
-
-              <td className="px-[15px] py-3 text-[11px] text-gray-600">
-                {employee.department?.name || "—"}
-              </td>
-
-              <td className="px-[15px] py-3 text-[11px] text-gray-600">
-                {formatDate(employee.joiningDate)}
-              </td>
-
-              <td className="px-[15px] py-3">
-                <StatusBadge active={employee.isActive} />
-              </td>
-
-              <td className="px-[15px] py-3">
-                <div className="flex items-center gap-2">
-                  <Link
-                    to={`/employees/${employee._id}`}
-                    title="View employee"
-                    aria-label={`View ${employee.name}`}
-                    className="border border-gray-200 bg-white rounded-md p-1.5 text-gray-500 hover:text-blue-600 hover:border-blue-200"
-                  >
-                    <Eye size={16} />
+              <td className="px-4 py-3.5 text-xs font-medium text-slate-600">{employee.jobTitle}</td>
+              <td className="px-4 py-3.5 text-xs text-slate-600">{employee.department?.name || "—"}</td>
+              <td className="px-4 py-3.5 text-xs text-slate-600">{formatDate(employee.joiningDate)}</td>
+              <td className="px-4 py-3.5"><StatusBadge active={employee.isActive} /></td>
+              <td className="px-4 py-3.5">
+                <div className="flex items-center gap-1.5">
+                  <Link to={`/employees/${employee._id}`} title="View employee" aria-label={`View ${employee.name}`} className="rounded-lg border border-slate-200 bg-white p-2 text-slate-500 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700">
+                    <Eye size={15} />
                   </Link>
-
-                  <Link
-                    to={`/employees/${employee._id}/edit`}
-                    title="Edit employee"
-                    aria-label={`Edit ${employee.name}`}
-                    className="border border-gray-200 bg-white rounded-md p-1.5 text-gray-500 hover:text-blue-600 hover:border-blue-200"
-                  >
-                    <Pencil size={16} />
+                  <Link to={`/employees/${employee._id}/edit`} title="Edit employee" aria-label={`Edit ${employee.name}`} className="rounded-lg border border-slate-200 bg-white p-2 text-slate-500 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700">
+                    <Pencil size={15} />
                   </Link>
-
-                  <button
-                    type="button"
-                    onClick={() => onToggleStatus(employee)}
-                    className="border border-gray-200 bg-white rounded-md px-2 py-1.5 text-[10px] text-gray-600 hover:bg-gray-50"
-                  >
+                  <button type="button" onClick={() => onToggleStatus(employee)} className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-[11px] font-semibold text-slate-600 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700">
                     {employee.isActive ? "Deactivate" : "Activate"}
                   </button>
                 </div>

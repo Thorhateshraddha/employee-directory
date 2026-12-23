@@ -4,8 +4,12 @@ import Dashboard from "./pages/Dashboard";
 import EmployeeDirectory from "./pages/EmployeeDirectory";
 import EmployeeDetails from "./pages/EmployeeDetails";
 import EmployeeForm from "./components/employees/EmployeeForm";
+import Departments from "./pages/Departments";
+import Attendance from "./pages/Attendance";
+import Reports from "./pages/Reports";
+import Settings from "./pages/Settings";
+import ActivityLogs from "./pages/ActivityLogs";
 import NotFound from "./pages/NotFound";
-
 export default function App() {
   return (
     <MainLayout>
@@ -15,6 +19,11 @@ export default function App() {
         <Route path="/employees/new" element={<EmployeeForm />} />
         <Route path="/employees/:id" element={<EmployeeDetails />} />
         <Route path="/employees/:id/edit" element={<EmployeeForm />} />
+        <Route path="/departments" element={<Departments />} />
+        <Route path="/attendance" element={<Attendance />} />
+        <Route path="/reports" element={<Reports />} />
+        <Route path="/settings" element={<Settings />} />
+       <Route path="/activities" element={<ActivityLogs />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </MainLayout>

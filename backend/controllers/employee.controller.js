@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import Employee from '../models/Employee.js';
 import Department from '../models/Department.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
+import { logActivity } from '../utils/logActivity.js';
 
 const allowedFields = ['name', 'email', 'jobTitle', 'department', 'joiningDate', 'isActive'];
 
@@ -78,6 +79,7 @@ export const createEmployee = asyncHandler(async (req, res) => {
   const department = await Department.findById(data.department);
   if (!department) return res.status(400).json({ success: false, message: 'Selected department does not exist' });
   const employee = await Employee.create(data);
+  await logActivity('Created employee', 'Employee', employee.name);
   await employee.populate('department', 'name');
   res.status(201).json({ success: true, message: 'Employee created successfully', data: employee });
 });
@@ -98,6 +100,7 @@ export const updateEmployee = asyncHandler(async (req, res) => {
     new: true, runValidators: true
   }).populate('department', 'name');
   if (!employee) return res.status(404).json({ success: false, message: 'Employee not found' });
+  await logActivity('Updated employee', 'Employee', employee.name);
   res.json({ success: true, message: 'Employee updated successfully', data: employee });
 });
 
@@ -109,11 +112,13 @@ export const updateEmployeeStatus = asyncHandler(async (req, res) => {
     new: true, runValidators: true
   }).populate('department', 'name');
   if (!employee) return res.status(404).json({ success: false, message: 'Employee not found' });
+  await logActivity(employee.isActive ? 'Activated employee' : 'Deactivated employee', 'Employee', employee.name);
   res.json({ success: true, message: `Employee ${employee.isActive ? 'activated' : 'deactivated'} successfully`, data: employee });
 });
 
 export const deleteEmployee = asyncHandler(async (req, res) => {
   const employee = await Employee.findByIdAndDelete(req.params.id);
   if (!employee) return res.status(404).json({ success: false, message: 'Employee not found' });
+  await logActivity('Deleted employee', 'Employee', employee.name);
   res.json({ success: true, message: 'Employee permanently deleted' });
 });

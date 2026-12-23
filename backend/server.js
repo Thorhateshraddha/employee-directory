@@ -3,9 +3,12 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import connectDB from './config/db.js';
-
+import attendanceRoutes from './routes/attendance.routes.js';
 import departmentRoutes from './routes/department.routes.js';
 import employeeRoutes from './routes/employee.routes.js';
+import reportsRoutes from './routes/reports.routes.js';
+import settingsRoutes from './routes/settings.routes.js';
+import activityRoutes from './routes/activity.routes.js';
 
 const app = express();
 
@@ -25,6 +28,10 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api/departments', departmentRoutes);
 app.use('/api/employees', employeeRoutes);
+app.use('/api/attendance', attendanceRoutes);
+app.use('/api/reports', reportsRoutes);
+app.use('/api/settings', settingsRoutes);
+app.use('/api/activities', activityRoutes);
 
 const PORT = process.env.PORT || 5000;
 
