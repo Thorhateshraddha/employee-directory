@@ -1,8 +1,12 @@
-import express from 'express';
-import { getReports } from '../controllers/reports.controller.js';
+import express from "express";
+import {
+  getReports,
+  getReportExport,
+} from "../controllers/reports.controller.js";
 
 const router = express.Router();
 
-router.get('/', getReports);
+router.get("/export", getReportExport);
+router.get("/", getReports);
 
 export default router;

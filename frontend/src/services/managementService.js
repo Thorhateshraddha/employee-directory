@@ -4,6 +4,9 @@ export const managementService = {
    dashboard: (params) =>
     api.get("/dashboard", { params }).then((r) => r.data.data),
   reports: () => api.get("/reports").then((r) => r.data.data),
+   exportReport: (params) =>
+    api.get("/reports/export", { params }).then((r) => r.data.data),
+
   attendance: (params) =>
     api.get("/attendance", { params }).then((r) => r.data.data),
   saveAttendance: (payload) =>

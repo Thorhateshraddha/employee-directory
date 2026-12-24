@@ -11,6 +11,8 @@ import Settings from "./pages/Settings";
 import ActivityLogs from "./pages/ActivityLogs";
 import NotFound from "./pages/NotFound";
 import AdminProfile from "./pages/AdminProfile";
+import Onboarding from "./pages/Onboarding";
+import OnboardingDetails from "./pages/OnboardingDetails";
 
 export default function App() {
   return (
@@ -25,8 +27,10 @@ export default function App() {
         <Route path="/attendance" element={<Attendance />} />
         <Route path="/reports" element={<Reports />} />
         <Route path="/settings" element={<Settings />} />
-       <Route path="/activities" element={<ActivityLogs />} />
-       <Route path="/profile" element={<AdminProfile />} />
+        <Route path="/activities" element={<ActivityLogs />} />
+        <Route path="/profile" element={<AdminProfile />} />
+        <Route path="/onboarding" element={<Onboarding />} />
+        <Route path="/onboarding/:employeeId" element={<OnboardingDetails />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </MainLayout>

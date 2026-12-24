@@ -11,7 +11,7 @@ import settingsRoutes from './routes/settings.routes.js';
 import activityRoutes from './routes/activity.routes.js';
 import adminProfileRoutes from './routes/adminProfile.routes.js';
 import dashboardRoutes from './routes/dashboard.routes.js';
-
+import onboardingRoutes from './routes/onboarding.routes.js';
 
 const app = express();
 
@@ -37,6 +37,7 @@ app.use('/api/settings', settingsRoutes);
 app.use('/api/activities', activityRoutes);
 app.use('/api/profile', adminProfileRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/onboarding', onboardingRoutes);
 
 const PORT = process.env.PORT || 5000;
 
