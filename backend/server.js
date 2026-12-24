@@ -9,6 +9,9 @@ import employeeRoutes from './routes/employee.routes.js';
 import reportsRoutes from './routes/reports.routes.js';
 import settingsRoutes from './routes/settings.routes.js';
 import activityRoutes from './routes/activity.routes.js';
+import adminProfileRoutes from './routes/adminProfile.routes.js';
+import dashboardRoutes from './routes/dashboard.routes.js';
+
 
 const app = express();
 
@@ -32,6 +35,8 @@ app.use('/api/attendance', attendanceRoutes);
 app.use('/api/reports', reportsRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/activities', activityRoutes);
+app.use('/api/profile', adminProfileRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 
 const PORT = process.env.PORT || 5000;
 

@@ -10,6 +10,8 @@ import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
 import ActivityLogs from "./pages/ActivityLogs";
 import NotFound from "./pages/NotFound";
+import AdminProfile from "./pages/AdminProfile";
+
 export default function App() {
   return (
     <MainLayout>
@@ -24,6 +26,7 @@ export default function App() {
         <Route path="/reports" element={<Reports />} />
         <Route path="/settings" element={<Settings />} />
        <Route path="/activities" element={<ActivityLogs />} />
+       <Route path="/profile" element={<AdminProfile />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </MainLayout>
