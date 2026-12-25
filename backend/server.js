@@ -15,8 +15,13 @@ import onboardingRoutes from './routes/onboarding.routes.js';
 
 const app = express();
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://employee-directorypeopledeskfronten.vercel.app"
+];
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  origin: allowedOrigins,
   credentials: true
 }));
 
